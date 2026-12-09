@@ -1,0 +1,15 @@
+## [EP-001] Epic title
+- Status:
+- Priority:
+- Business outcome:
+- Problem:
+- Personas:
+- Scope:
+- Out of scope:
+- Related BR/PR/FR:
+- Business rules:
+- Dependencies:
+- Risks:
+- Child stories:
+- Definition of done:
+- Release:

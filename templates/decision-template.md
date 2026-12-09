@@ -1,0 +1,13 @@
+## [ADR-001] Decision title
+- Status: Proposed / Accepted / Rejected / Superseded
+- Date:
+- Context:
+- Decision drivers:
+- Options considered:
+- Decision:
+- Rationale:
+- Consequences:
+- Risks:
+- Evidence:
+- Decision owner:
+- Review date:

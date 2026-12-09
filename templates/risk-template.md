@@ -1,0 +1,11 @@
+## [RSK-001] Risk title
+- Status: Open / Mitigated / Accepted / Closed
+- Category: Business / Domain / Legal / Operational / Technical
+- Likelihood: Low / Medium / High
+- Impact: Low / Medium / High
+- Description:
+- Trigger / Early warning:
+- Mitigation plan:
+- Contingency plan:
+- Owner:
+- Related IDs:

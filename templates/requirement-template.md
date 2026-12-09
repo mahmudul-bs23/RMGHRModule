@@ -1,0 +1,25 @@
+### [FR-AREA-001] Requirement title
+- Type:
+- Status:
+- Priority:
+- Source:
+- Related BR/PR:
+- Actor:
+- Rationale:
+- Requirement: The system shall ...
+- Preconditions:
+- Trigger:
+- Main behavior:
+- Alternate flows:
+- Exceptions:
+- Inputs:
+- Outputs:
+- Business rules:
+- Permissions:
+- Audit:
+- Dependencies:
+- Legal review:
+- Acceptance criteria:
+- Verification method:
+- Open questions:
+- Reviewer:
