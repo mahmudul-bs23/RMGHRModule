@@ -21,9 +21,24 @@ desktop.ini
 .vs/
 .vscode/
 .idea/
+*.user
+*.suo
 
 # Local environment & logs
 .env
 .env.*
 !.env.example
 *.log
+
+# .NET build & test artifacts
+bin/
+obj/
+TestResults/
+
+# Node, Angular & Playwright artifacts
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/

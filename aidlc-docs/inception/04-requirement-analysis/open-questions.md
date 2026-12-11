@@ -14,8 +14,8 @@ related_documents:
 
 # Open Questions Register
 
-> **Authoring BMAD Agent:** Mary (Business Analyst — `bmad-agent-analyst`)  
-> **Rule:** Every question in `aidlc-docs/` must have an explicit answer (no blank answers).
+BMAD agent: Mary (Business Analyst)
+**Rule:** Every question in `aidlc-docs/` must have an explicit answer (no blank answers).
 
 ## [Q-001] Target Backend, Database, Frontend, and Deployment Setup
 - **Question:** Which backend, database, frontend, and local hosting approach will be used for Project 3?

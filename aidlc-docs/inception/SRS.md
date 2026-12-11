@@ -17,7 +17,7 @@ related_documents:
 
 # Software Requirements Specification (SRS) — Project 3: Fleet and HR Letters
 
-> **Authoring BMAD Agents:** Mary (Business Analyst — `bmad-agent-analyst`) & John (Product Manager — `bmad-agent-pm`)
+BMAD agent: Mary (Business Analyst) & John (Product Manager)
 
 ## 1. Introduction
 

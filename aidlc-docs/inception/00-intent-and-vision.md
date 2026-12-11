@@ -14,7 +14,7 @@ related_documents:
 
 # Intent and Vision Framing — Project 3: Fleet and HR Letters
 
-> **Authoring BMAD Agent:** Mary (Business Analyst — `bmad-agent-analyst`) and John (Product Manager — `bmad-agent-pm`)
+BMAD agent: Mary (Business Analyst) & John (Product Manager)
 
 ## 1. Working Product Intent
 

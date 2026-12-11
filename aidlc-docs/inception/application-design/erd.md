@@ -14,7 +14,7 @@ related_documents:
 
 # Database ERD — Project 3: Fleet and HR Letters (MSSQL / EF Core)
 
-> **Authoring BMAD Agent:** Winston (System Architect — `bmad-agent-architect`)
+BMAD agent: Winston (System Architect)
 
 ## 1. Entity-Relationship Diagram
 

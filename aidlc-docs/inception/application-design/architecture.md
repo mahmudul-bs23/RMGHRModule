@@ -14,7 +14,7 @@ related_documents:
 
 # System Architecture — Project 3: Fleet and HR Letters
 
-> **Authoring BMAD Agent:** Winston (System Architect — `bmad-agent-architect`)
+BMAD agent: Winston (System Architect)
 
 ## 1. High-Level Component Architecture
 
@@ -25,7 +25,7 @@ flowchart TD
         MOB["External Driver Mobile Client (Out of Scope App) - Calls /api/v1/mobile/* with Idempotency-Key"]
     end
 
-    subgraph ApiHost["C# / .NET 8+ Web API (Local / On-Prem Host, No Docker)"]
+    subgraph ApiHost["C# / .NET 10 LTS Web API (Local / On-Prem Host, No Docker)"]
         SWG["Swagger / OpenAPI UI (Request & Response Examples)"]
         AUTH["JWT Bearer Auth & Tenant Context Middleware (Role + ClientCompanyId)"]
         ERR["Global Exception & Phone-Friendly Error Middleware"]

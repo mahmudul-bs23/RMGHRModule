@@ -1,0 +1,200 @@
+<div class="layout">
+  <aside class="sidebar" aria-label="HR Module Navigation">
+    <div class="brand">Acme Logistics HR</div>
+    <nav>
+      <ul class="nav-list">
+        @for (item of disabledNavItems; track item) {
+          <li>
+            <button
+              type="button"
+              class="nav-item nav-disabled"
+              disabled
+              aria-disabled="true"
+              title="Module not included in Project 3">
+              {{ item }}
+            </button>
+          </li>
+        }
+        <li>
+          <button type="button" class="nav-item nav-active">
+            Fleet &amp; HR Letters
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <h1>Fleet &amp; HR Letters (Project 3)</h1>
+      @if (userRole()) {
+        <div class="user-bar">
+          <span>{{ userFullName() }} ({{ userRole() }})</span>
+          <button type="button" class="btn-secondary" (click)="logout()">Sign out</button>
+        </div>
+      }
+    </header>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+    }
+    @if (statusMessage()) {
+      <div class="alert alert-ok" role="status">{{ statusMessage() }}</div>
+    }
+
+    @if (!userRole()) {
+      <section class="card auth-card">
+        <h2>Sign in</h2>
+        <form (ngSubmit)="login()" class="form-grid">
+          <label>
+            Email
+            <input type="email" name="email" [(ngModel)]="email" required placeholder="fleet.alpha@acmelogistics.local" />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" [(ngModel)]="password" required />
+          </label>
+          <button type="submit" class="btn-primary">Sign in</button>
+        </form>
+      </section>
+    }
+
+    @if (userRole() === 'FleetManager') {
+      <section class="card">
+        <h2>Create Assignment (Dhaka Expiry Checked)</h2>
+        <div class="form-row">
+          <select [(ngModel)]="selectedTruckId" aria-label="Select Truck">
+            <option value="">Select Truck</option>
+            @for (t of trucks(); track t.id) {
+              <option [value]="t.id">{{ t.registrationNumber }} (Ins: {{ t.insuranceExpiryDate }})</option>
+            }
+          </select>
+          <select [(ngModel)]="selectedDriverId" aria-label="Select Driver">
+            <option value="">Select Driver</option>
+            @for (d of drivers(); track d.id) {
+              <option [value]="d.id">{{ d.fullName }} (Lic: {{ d.licenceExpiryDate }})</option>
+            }
+          </select>
+          <button type="button" class="btn-primary" (click)="assignTruck()">Assign</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Trucks ({{ trucks().length }})</h2>
+        <table>
+          <thead>
+            <tr><th>Registration</th><th>Reg Expiry</th><th>Insurance Expiry</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            @for (t of trucks(); track t.id) {
+              <tr>
+                <td>{{ t.registrationNumber }}</td>
+                <td>{{ t.registrationExpiryDate }}</td>
+                <td>{{ t.insuranceExpiryDate }}</td>
+                <td>{{ t.status }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Drivers ({{ drivers().length }})</h2>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Language</th><th>Licence</th><th>Licence Expiry</th></tr>
+          </thead>
+          <tbody>
+            @for (d of drivers(); track d.id) {
+              <tr>
+                <td>{{ d.fullName }}</td>
+                <td>{{ d.preferredLanguage }}</td>
+                <td>{{ d.licenceNumber }}</td>
+                <td>{{ d.licenceExpiryDate }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+
+    @if (userRole() === 'HrOfficer') {
+      <section class="card">
+        <h2>Create HR Letter Rule</h2>
+        <div class="form-row">
+          <input type="text" [(ngModel)]="newRuleName" placeholder="Rule name" aria-label="Rule name" />
+          <select [(ngModel)]="newRuleTrigger" aria-label="Trigger type">
+            <option value="ExpiringSoon">ExpiringSoon</option>
+            <option value="Expired">Expired</option>
+          </select>
+          <select [(ngModel)]="newRuleDocType" aria-label="Document type">
+            <option value="DriverLicence">DriverLicence</option>
+            <option value="TruckRegistration">TruckRegistration</option>
+            <option value="TruckInsurance">TruckInsurance</option>
+          </select>
+          <input type="number" [(ngModel)]="newRulePriority" min="1" aria-label="Priority" placeholder="Priority" />
+          <input type="number" [(ngModel)]="newRuleCooldown" min="1" aria-label="Cooldown days" placeholder="Cooldown" />
+          <button type="button" class="btn-primary" (click)="addRule()">Save Rule</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>HR Letter Rules</h2>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Trigger</th><th>Document</th><th>Priority</th><th>Cooldown</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            @for (r of rules(); track r.id) {
+              <tr>
+                <td>{{ r.name }}</td>
+                <td>{{ r.triggerType }} ({{ r.daysThreshold }}d)</td>
+                <td>{{ r.documentType }}</td>
+                <td>{{ r.priority }}</td>
+                <td>{{ r.cooldownDays }}d</td>
+                <td class="actions">
+                  <button type="button" class="btn-secondary" (click)="runDryRun(r.id)">Dry Run</button>
+                  <button type="button" class="btn-primary" (click)="runDispatch(r.id)">Dispatch</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      @if (dryRunResult(); as dry) {
+        <section class="card">
+          <h2>Dry Run Preview: {{ dry.ruleName }}</h2>
+          <p>Matched: {{ dry.totalMatched }} | Would Send: {{ dry.wouldSendCount }} | Suppressed: {{ dry.suppressedCount }}</p>
+          @for (p of dry.previews; track p.driverId) {
+            <article class="preview-item">
+              <strong>{{ p.driverName }} ({{ p.language }})</strong> — {{ p.reason }}
+              <div><em>{{ p.subject }}</em></div>
+              <p>{{ p.body }}</p>
+            </article>
+          }
+        </section>
+      }
+
+      <section class="card">
+        <h2>Letter Outbox ({{ outbox().length }})</h2>
+        <table>
+          <thead>
+            <tr><th>Recipient</th><th>Language</th><th>Subject</th><th>Status</th><th>Attempts</th></tr>
+          </thead>
+          <tbody>
+            @for (o of outbox(); track o.id) {
+              <tr>
+                <td>{{ o.recipientEmail }}</td>
+                <td>{{ o.language }}</td>
+                <td>{{ o.renderedSubject }}</td>
+                <td>{{ o.status }}</td>
+                <td>{{ o.attemptCount }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+  </main>
+</div>
