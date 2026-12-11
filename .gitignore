@@ -1,0 +1,29 @@
+# Local AI agent skills, tooling, and lockfiles
+.agents/
+.agent/
+_agents/
+_agent/
+_bmad/
+skills-lock.json
+.claude/
+.cursor/
+.codex/
+.windsurf/
+.gemini/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vs/
+.vscode/
+.idea/
+
+# Local environment & logs
+.env
+.env.*
+!.env.example
+*.log
