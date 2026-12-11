@@ -1,52 +1,61 @@
 ---
 document_id: DOC-CTX-001
-title: Project Context and Constraints
-version: 0.1
+title: Project Context and Constraints — Project 3 (Fleet and HR Letters)
+version: 0.2
 status: Draft
 owner_role: Product Owner
 created_date: 2026-12-09
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 reviewers: []
 approved_by: []
 approval_date:
 related_documents:
-  - RMG_HRMS_AWS_AIDLC_Agent_Instructions.md
-  - aidlc/inception/00-intent-and-vision.md
+  - AGENTS.md
+  - README.md
+  - aidlc-docs/inception/00-intent-and-vision.md
 ---
 
 # PROJECT_CONTEXT.md
 
-## 1. Confirmed Context & Constraints
+## 1. Assigned Project & Context
 
 | Dimension | Current Status | Notes |
 |---|---|---|
-| **Industry / Domain** | Bangladesh Ready-Made Garments (RMG) | Subject to Bangladesh Labour Act, Rules, and applicable wage orders (requires legal verification at G2). |
-| **Product Type** | HRMS (Human Resource Management System) | Deep domain discovery; intentionally basic, focused first release (MVP). |
-| **Methodology** | AWS AI-DLC | Human-led, AI-executed with explicit approval gates (`G0`–`G9`). |
-| **Primary Artifact Language** | English | — |
-| **Target Backend Stack (PO Direction)** | **ASP.NET Core** | Stated by Product Owner on 2026-12-09. Recorded as a **Provisional Technology Constraint**; requirements during Inception remain technology-neutral until formal architecture sign-off at **G7**. |
-| **Target Database (PO Direction)** | **Microsoft SQL Server (MSSQL)** | Stated by Product Owner on 2026-12-09. Recorded as a **Provisional Technology Constraint**; conceptual data model remains technology-neutral until **G7**. |
+| **Assigned Module** | **Project 3 — Fleet and HR letters** (`project-3`) | Part of the HR Module assessment; other HR nav menu items are shown in the UI as visible but non-clickable. |
+| **Client / Organization** | **Acme Logistics** | 80 trucks, 110 drivers, 3 client companies, 1 depot. |
+| **Target Users** | Fleet managers, HR officers, and drivers (via versioned mobile API) | No native mobile app; drivers consume a versioned mobile REST API. |
+| **Time Zone** | `Asia/Dhaka` (Dhaka time) | Expiry checks for licence, registration, and insurance evaluate in Dhaka time. |
+| **Languages** | English and Bangla | Half the drivers read Bangla; warning/HR letters must support both languages accurately. |
+| **Methodology** | AI-DLC + BMAD | Human-led, AI-executed with explicit gates (`G0`–`G9`). Every business doc names its BMAD agent. |
+| **Backend Stack** | **C# / .NET** REST API + **MSSQL (EF Core)** | No Docker; includes versioned mobile API for drivers, JWT Bearer auth (`Role`, `ClientCompanyId`), and Swagger with examples. |
+| **Frontend Stack** | **Angular** | Admin/HR/Fleet web UI with non-clickable placeholders for non-assigned HR nav items. |
 
-## 2. Knowns vs. Unknowns (As of Iteration 1 — Post-G0 Clarification)
+## 2. Core Functional Requirements (From Project Brief)
 
-### Known
-- **Domain:** Bangladesh RMG factory HRMS.
-- **Methodology:** AWS AI-DLC (human-led, AI-executed with gates `G0`–`G9`).
-- **Target Stack (PO Constraint):** **ASP.NET Core** (`CON-001`) and **MSSQL** (`CON-002`), remaining technology-neutral in Inception requirements until Gate G7.
-- **Tenancy & Scope (`Q-001`):** **Single factory (internal deployment)**.
-- **MVP Boundary (`Q-002`):** **Option A — Foundation-First MVP**: Employee/Worker Master Records, Factory & Organization Structure, RBAC, and Basic Headcount Reports (Attendance, Leave, OT, Payroll deferred to Release 2+).
-- **Target Factory Profile (`Q-003`):** **Medium factory (500–2,000 workers)** currently migrating from **Excel / manual registers**.
-- **Hosting & Environment (`Q-004`):** **On-premises factory server** (Windows/Linux + local MSSQL + LAN biometric devices for future Release 2 integration).
+1. **Compliance Blocking (`01`):** An expired licence, registration, or insurance blocks assignment and trip start, evaluated in Dhaka time (`Asia/Dhaka`).
+2. **Idempotent Versioned Mobile API (`02`):** Trips are submitted through a versioned mobile API; a network retry never creates a second trip.
+3. **Client Company Isolation (`03`):** Every record belongs to one client company, and no client company can see another's data.
+4. **Data-Driven HR Letter Rules (`04`):** HR rules saved as data send a letter once per cool-down, in the driver's language (English or Bangla), and retry if mail delivery fails.
+5. **Rule Dry Run (`05`):** Any HR letter rule can be dry-run, returning readable, actionable output without sending any letter.
+6. **Safe Text-Only Templates (`06`):** Letter templates are plain text/placeholders and never execute as code.
 
-### Unknown / Undecided (To Be Clarified via Grill-Me / Iteration 2)
-- **SME & Legal Reviewer (`Q-005`):** Who will validate RMG domain rules (G1) and Bangladesh Labour Law / DIFE compliance (G2)?
-- **UI Language:** English only, or Bangla + English (especially for worker-facing printouts/ID cards or floor supervisors)?
-- **Organization Hierarchy:** Which exact levels does this factory use (Building, Floor, Department, Section, Production Line, Cost Center)?
-- **Workforce Categories & IDs:** Worker vs. Staff categories, employee ID format/uniqueness, and rehire policy.
-- **Excel Migration Scope:** How clean is the current Excel data (NID/Birth Cert duplicates, missing photos, historical job changes)?
+## 3. Open Design Decisions ("You Decide" — To Be Recorded with Rationale in SRS)
 
-## 3. Active Constraints for AI Agents
+- **Expiry boundary:** What "expires today" means in Dhaka time (`Asia/Dhaka`).
+- **Rule authoring & conflict prevention:** How a rule is written, validated, and kept from clashing with another rule.
+- **Cool-down & deduplication:** How long the cool-down period is and what counts as the same letter.
 
-1. Keep all Inception requirements (`BR`, `PR`, `FR`, `DR`, `NFR`) **technology-neutral** (no ASP.NET Core or MSSQL-specific APIs/schemas in SRS or Conceptual Data Model).
-2. Capture ASP.NET Core + MSSQL as **Constraint `CON-001` / `CON-002`** for downstream Architecture Decisions (`ADR` at Gate G7).
-3. Do not proceed past **G0** until the Product Owner confirms the framing and answers the initial discovery questions.
+## 4. Explicit Out-of-Scope Items
+
+- Mobile application (only the versioned mobile backend API is built)
+- GPS tracking
+- Fuel management
+- Vehicle maintenance
+- Bulk downloads
+
+## 5. Active Constraints for AI Agents
+
+1. Keep all documentation under `aidlc-docs/` (and architecture + ERD under `aidlc-docs/inception/application-design/`).
+2. Name the authoring BMAD agent in every business document.
+3. Leave no blank answers in `aidlc-docs/`.
+4. Do not write application code before Inception requirements, architecture, ERD, and Gate G7 are approved.

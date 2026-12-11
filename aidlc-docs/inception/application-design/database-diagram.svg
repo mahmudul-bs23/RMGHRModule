@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1080" viewBox="0 0 1220 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="1080" fill="#f8fafc"/>
+  <text x="50" y="38" font-size="22" font-weight="700" fill="#0f172a">Project 3: Fleet and HR Letters — MSSQL Database Diagram</text>
+  <text x="50" y="60" font-size="13" fill="#475569">All tenant-scoped tables include ClientCompanyId (FK -> ClientCompanies.Id) enforced via EF Core global query filters.</text>
+  <path d="M 360 145 L 430 145" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="369" y="127" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="395" y="139" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 740 145 L 810 145" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="749" y="127" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="775" y="139" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : 0..1</text>
+  <path d="M 205 237 L 205 400" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="189" y="309" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="215" y="321" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 360 465 L 430 465" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="369" y="447" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="395" y="459" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 810 290 L 775 290 L 775 490 L 740 490" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="739" y="364" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="765" y="376" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 740 465 L 810 465" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="749" y="447" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="775" y="459" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 970 329 L 970 400" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="954" y="357" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="980" y="369" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 205 603 L 205 700 L 920 700 L 920 672" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="534" y="681" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="560" y="693" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">Trucks 1 : N Trips</text>
+  <path d="M 360 845 L 430 845" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="369" y="827" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="395" y="839" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 740 845 L 810 845" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="749" y="827" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="775" y="839" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">1 : N</text>
+  <path d="M 1130 200 L 1175 200 L 1175 890 L 1130 890" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="1119" y="539" width="52" height="16" rx="3" fill="#f8fafc"/>
+  <text x="1145" y="551" font-size="11" font-weight="600" text-anchor="middle" fill="#334155">Drivers 1 : N Outbox</text>
+  <rect x="50" y="80" width="310" height="157" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 50 88 Q 50 80 58 80 L 352 80 Q 360 80 360 88 L 360 114 L 50 114 Z" fill="#1e293b"/>
+  <text x="62" y="102" font-size="14" font-weight="700" fill="#ffffff">ClientCompanies</text>
+  <rect x="60" y="121" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="73" y="133" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="94" y="133" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="350" y="133" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <text x="94" y="156" font-size="12" font-weight="600" fill="#0f172a">Name</text>
+  <text x="350" y="156" font-size="11" text-anchor="end" fill="#64748b">nvarchar(200)</text>
+  <rect x="60" y="167" width="26" height="16" rx="3" fill="#ede9fe"/>
+  <text x="73" y="179" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">UK</text>
+  <text x="94" y="179" font-size="12" font-weight="600" fill="#0f172a">Code</text>
+  <text x="350" y="179" font-size="11" text-anchor="end" fill="#64748b">nvarchar(50)</text>
+  <text x="94" y="202" font-size="12" font-weight="600" fill="#0f172a">IsActive</text>
+  <text x="350" y="202" font-size="11" text-anchor="end" fill="#64748b">bit</text>
+  <text x="94" y="225" font-size="12" font-weight="600" fill="#0f172a">CreatedAtUtc</text>
+  <text x="350" y="225" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+  <rect x="430" y="80" width="310" height="226" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 430 88 Q 430 80 438 80 L 732 80 Q 740 80 740 88 L 740 114 L 430 114 Z" fill="#1e293b"/>
+  <text x="442" y="102" font-size="14" font-weight="700" fill="#ffffff">Users</text>
+  <rect x="440" y="121" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="453" y="133" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="474" y="133" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="730" y="133" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="144" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="453" y="156" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="474" y="156" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="730" y="156" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="167" width="26" height="16" rx="3" fill="#ede9fe"/>
+  <text x="453" y="179" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">UK</text>
+  <text x="474" y="179" font-size="12" font-weight="600" fill="#0f172a">Email</text>
+  <text x="730" y="179" font-size="11" text-anchor="end" fill="#64748b">nvarchar(256)</text>
+  <text x="474" y="202" font-size="12" font-weight="600" fill="#0f172a">PasswordHash</text>
+  <text x="730" y="202" font-size="11" text-anchor="end" fill="#64748b">nvarchar(512)</text>
+  <text x="474" y="225" font-size="12" font-weight="600" fill="#0f172a">Role</text>
+  <text x="730" y="225" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="474" y="248" font-size="12" font-weight="600" fill="#0f172a">FullName</text>
+  <text x="730" y="248" font-size="11" text-anchor="end" fill="#64748b">nvarchar(150)</text>
+  <text x="474" y="271" font-size="12" font-weight="600" fill="#0f172a">IsActive</text>
+  <text x="730" y="271" font-size="11" text-anchor="end" fill="#64748b">bit</text>
+  <text x="474" y="294" font-size="12" font-weight="600" fill="#0f172a">CreatedAtUtc</text>
+  <text x="730" y="294" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+  <rect x="810" y="80" width="320" height="249" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 810 88 Q 810 80 818 80 L 1122 80 Q 1130 80 1130 88 L 1130 114 L 810 114 Z" fill="#1e293b"/>
+  <text x="822" y="102" font-size="14" font-weight="700" fill="#ffffff">Drivers</text>
+  <rect x="820" y="121" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="833" y="133" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="854" y="133" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="1120" y="133" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="144" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="156" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="156" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="1120" y="156" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="167" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="179" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="179" font-size="12" font-weight="600" fill="#0f172a">UserId (nullable)</text>
+  <text x="1120" y="179" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <text x="854" y="202" font-size="12" font-weight="600" fill="#0f172a">FullName</text>
+  <text x="1120" y="202" font-size="11" text-anchor="end" fill="#64748b">nvarchar(150)</text>
+  <text x="854" y="225" font-size="12" font-weight="600" fill="#0f172a">Email</text>
+  <text x="1120" y="225" font-size="11" text-anchor="end" fill="#64748b">nvarchar(256)</text>
+  <text x="854" y="248" font-size="12" font-weight="600" fill="#0f172a">PreferredLanguage</text>
+  <text x="1120" y="248" font-size="11" text-anchor="end" fill="#64748b">nvarchar(8)</text>
+  <rect x="820" y="259" width="26" height="16" rx="3" fill="#ede9fe"/>
+  <text x="833" y="271" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">UK</text>
+  <text x="854" y="271" font-size="12" font-weight="600" fill="#0f172a">LicenceNumber</text>
+  <text x="1120" y="271" font-size="11" text-anchor="end" fill="#64748b">nvarchar(64)</text>
+  <text x="854" y="294" font-size="12" font-weight="600" fill="#0f172a">LicenceExpiryDate</text>
+  <text x="1120" y="294" font-size="11" text-anchor="end" fill="#64748b">date</text>
+  <text x="854" y="317" font-size="12" font-weight="600" fill="#0f172a">IsActive</text>
+  <text x="1120" y="317" font-size="11" text-anchor="end" fill="#64748b">bit</text>
+  <rect x="50" y="400" width="310" height="203" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 50 408 Q 50 400 58 400 L 352 400 Q 360 400 360 408 L 360 434 L 50 434 Z" fill="#1e293b"/>
+  <text x="62" y="422" font-size="14" font-weight="700" fill="#ffffff">Trucks</text>
+  <rect x="60" y="441" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="73" y="453" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="94" y="453" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="350" y="453" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="60" y="464" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="73" y="476" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="94" y="476" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="350" y="476" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="60" y="487" width="26" height="16" rx="3" fill="#ede9fe"/>
+  <text x="73" y="499" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">UK</text>
+  <text x="94" y="499" font-size="12" font-weight="600" fill="#0f172a">RegistrationNumber</text>
+  <text x="350" y="499" font-size="11" text-anchor="end" fill="#64748b">nvarchar(64)</text>
+  <text x="94" y="522" font-size="12" font-weight="600" fill="#0f172a">RegistrationExpiryDate</text>
+  <text x="350" y="522" font-size="11" text-anchor="end" fill="#64748b">date</text>
+  <text x="94" y="545" font-size="12" font-weight="600" fill="#0f172a">InsuranceExpiryDate</text>
+  <text x="350" y="545" font-size="11" text-anchor="end" fill="#64748b">date</text>
+  <text x="94" y="568" font-size="12" font-weight="600" fill="#0f172a">Status</text>
+  <text x="350" y="568" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="94" y="591" font-size="12" font-weight="600" fill="#0f172a">CreatedAtUtc</text>
+  <text x="350" y="591" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+  <rect x="430" y="400" width="310" height="180" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 430 408 Q 430 400 438 400 L 732 400 Q 740 400 740 408 L 740 434 L 430 434 Z" fill="#1e293b"/>
+  <text x="442" y="422" font-size="14" font-weight="700" fill="#ffffff">Assignments</text>
+  <rect x="440" y="441" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="453" y="453" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="474" y="453" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="730" y="453" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="464" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="453" y="476" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="474" y="476" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="730" y="476" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="487" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="453" y="499" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="474" y="499" font-size="12" font-weight="600" fill="#0f172a">TruckId</text>
+  <text x="730" y="499" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="510" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="453" y="522" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="474" y="522" font-size="12" font-weight="600" fill="#0f172a">DriverId</text>
+  <text x="730" y="522" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <text x="474" y="545" font-size="12" font-weight="600" fill="#0f172a">AssignedAtUtc</text>
+  <text x="730" y="545" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+  <text x="474" y="568" font-size="12" font-weight="600" fill="#0f172a">IsActive</text>
+  <text x="730" y="568" font-size="11" text-anchor="end" fill="#64748b">bit</text>
+  <rect x="810" y="400" width="320" height="272" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 810 408 Q 810 400 818 400 L 1122 400 Q 1130 400 1130 408 L 1130 434 L 810 434 Z" fill="#1e293b"/>
+  <text x="822" y="422" font-size="14" font-weight="700" fill="#ffffff">Trips</text>
+  <rect x="820" y="441" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="833" y="453" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="854" y="453" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="1120" y="453" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="464" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="476" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="476" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="1120" y="476" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="487" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="499" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="499" font-size="12" font-weight="600" fill="#0f172a">AssignmentId</text>
+  <text x="1120" y="499" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="510" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="522" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="522" font-size="12" font-weight="600" fill="#0f172a">TruckId</text>
+  <text x="1120" y="522" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="533" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="545" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="545" font-size="12" font-weight="600" fill="#0f172a">DriverId</text>
+  <text x="1120" y="545" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="556" width="26" height="16" rx="3" fill="#ede9fe"/>
+  <text x="833" y="568" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">UK</text>
+  <text x="854" y="568" font-size="12" font-weight="600" fill="#0f172a">IdempotencyKey</text>
+  <text x="1120" y="568" font-size="11" text-anchor="end" fill="#64748b">nvarchar(128)</text>
+  <text x="854" y="591" font-size="12" font-weight="600" fill="#0f172a">Status</text>
+  <text x="1120" y="591" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="854" y="614" font-size="12" font-weight="600" fill="#0f172a">OriginDepot / Destination</text>
+  <text x="1120" y="614" font-size="11" text-anchor="end" fill="#64748b">nvarchar(150)</text>
+  <text x="854" y="637" font-size="12" font-weight="600" fill="#0f172a">StartedAtUtc / CompletedAtUtc</text>
+  <text x="1120" y="637" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+  <text x="854" y="660" font-size="12" font-weight="600" fill="#0f172a">ResponseSnapshotJson</text>
+  <text x="1120" y="660" font-size="11" text-anchor="end" fill="#64748b">nvarchar(max)</text>
+  <rect x="50" y="760" width="310" height="203" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 50 768 Q 50 760 58 760 L 352 760 Q 360 760 360 768 L 360 794 L 50 794 Z" fill="#1e293b"/>
+  <text x="62" y="782" font-size="14" font-weight="700" fill="#ffffff">LetterTemplates</text>
+  <rect x="60" y="801" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="73" y="813" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="94" y="813" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="350" y="813" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="60" y="824" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="73" y="836" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="94" y="836" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="350" y="836" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="60" y="847" width="26" height="16" rx="3" fill="#ede9fe"/>
+  <text x="73" y="859" font-size="10" font-weight="700" text-anchor="middle" fill="#5b21b6">UK</text>
+  <text x="94" y="859" font-size="12" font-weight="600" fill="#0f172a">Name</text>
+  <text x="350" y="859" font-size="11" text-anchor="end" fill="#64748b">nvarchar(120)</text>
+  <text x="94" y="882" font-size="12" font-weight="600" fill="#0f172a">SubjectEn / BodyEn</text>
+  <text x="350" y="882" font-size="11" text-anchor="end" fill="#64748b">nvarchar(max)</text>
+  <text x="94" y="905" font-size="12" font-weight="600" fill="#0f172a">SubjectBn / BodyBn</text>
+  <text x="350" y="905" font-size="11" text-anchor="end" fill="#64748b">nvarchar(max)</text>
+  <text x="94" y="928" font-size="12" font-weight="600" fill="#0f172a">IsActive</text>
+  <text x="350" y="928" font-size="11" text-anchor="end" fill="#64748b">bit</text>
+  <text x="94" y="951" font-size="12" font-weight="600" fill="#0f172a">CreatedAtUtc / UpdatedAtUtc</text>
+  <text x="350" y="951" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+  <rect x="430" y="760" width="310" height="249" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 430 768 Q 430 760 438 760 L 732 760 Q 740 760 740 768 L 740 794 L 430 794 Z" fill="#1e293b"/>
+  <text x="442" y="782" font-size="14" font-weight="700" fill="#ffffff">LetterRules</text>
+  <rect x="440" y="801" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="453" y="813" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="474" y="813" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="730" y="813" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="824" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="453" y="836" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="474" y="836" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="730" y="836" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="440" y="847" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="453" y="859" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="474" y="859" font-size="12" font-weight="600" fill="#0f172a">TemplateId</text>
+  <text x="730" y="859" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <text x="474" y="882" font-size="12" font-weight="600" fill="#0f172a">Name</text>
+  <text x="730" y="882" font-size="11" text-anchor="end" fill="#64748b">nvarchar(120)</text>
+  <text x="474" y="905" font-size="12" font-weight="600" fill="#0f172a">TriggerType</text>
+  <text x="730" y="905" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="474" y="928" font-size="12" font-weight="600" fill="#0f172a">DocumentType</text>
+  <text x="730" y="928" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="474" y="951" font-size="12" font-weight="600" fill="#0f172a">DaysThreshold</text>
+  <text x="730" y="951" font-size="11" text-anchor="end" fill="#64748b">int</text>
+  <text x="474" y="974" font-size="12" font-weight="600" fill="#0f172a">Priority / CooldownDays</text>
+  <text x="730" y="974" font-size="11" text-anchor="end" fill="#64748b">int</text>
+  <text x="474" y="997" font-size="12" font-weight="600" fill="#0f172a">IsActive</text>
+  <text x="730" y="997" font-size="11" text-anchor="end" fill="#64748b">bit</text>
+  <rect x="810" y="760" width="320" height="272" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 810 768 Q 810 760 818 760 L 1122 760 Q 1130 760 1130 768 L 1130 794 L 810 794 Z" fill="#1e293b"/>
+  <text x="822" y="782" font-size="14" font-weight="700" fill="#ffffff">LetterOutbox</text>
+  <rect x="820" y="801" width="26" height="16" rx="3" fill="#fef3c7"/>
+  <text x="833" y="813" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">PK</text>
+  <text x="854" y="813" font-size="12" font-weight="600" fill="#0f172a">Id</text>
+  <text x="1120" y="813" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="824" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="836" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="836" font-size="12" font-weight="600" fill="#0f172a">ClientCompanyId</text>
+  <text x="1120" y="836" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="847" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="859" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="859" font-size="12" font-weight="600" fill="#0f172a">DriverId</text>
+  <text x="1120" y="859" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <rect x="820" y="870" width="26" height="16" rx="3" fill="#dbeafe"/>
+  <text x="833" y="882" font-size="10" font-weight="700" text-anchor="middle" fill="#1e40af">FK</text>
+  <text x="854" y="882" font-size="12" font-weight="600" fill="#0f172a">RuleId</text>
+  <text x="1120" y="882" font-size="11" text-anchor="end" fill="#64748b">uniqueidentifier</text>
+  <text x="854" y="905" font-size="12" font-weight="600" fill="#0f172a">DocumentType / Language</text>
+  <text x="1120" y="905" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="854" y="928" font-size="12" font-weight="600" fill="#0f172a">RecipientEmail</text>
+  <text x="1120" y="928" font-size="11" text-anchor="end" fill="#64748b">nvarchar(256)</text>
+  <text x="854" y="951" font-size="12" font-weight="600" fill="#0f172a">RenderedSubject / Body</text>
+  <text x="1120" y="951" font-size="11" text-anchor="end" fill="#64748b">nvarchar(max)</text>
+  <text x="854" y="974" font-size="12" font-weight="600" fill="#0f172a">Status</text>
+  <text x="1120" y="974" font-size="11" text-anchor="end" fill="#64748b">nvarchar(32)</text>
+  <text x="854" y="997" font-size="12" font-weight="600" fill="#0f172a">AttemptCount / MaxAttempts</text>
+  <text x="1120" y="997" font-size="11" text-anchor="end" fill="#64748b">int</text>
+  <text x="854" y="1020" font-size="12" font-weight="600" fill="#0f172a">NextRetryAtUtc / SentAtUtc</text>
+  <text x="1120" y="1020" font-size="11" text-anchor="end" fill="#64748b">datetime2</text>
+</svg>

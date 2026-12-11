@@ -1,52 +1,55 @@
 ---
 document_id: DOC-README-001
-title: Bangladesh RMG HRMS — Project README
-version: 0.1
+title: HR Module (Project 3 — Fleet and HR Letters) — Project README
+version: 0.2
 status: Draft
 owner_role: Product Owner
 created_date: 2026-12-09
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 reviewers: []
 approved_by: []
 approval_date:
 related_documents:
-  - RMG_HRMS_AWS_AIDLC_Agent_Instructions.md
   - AGENTS.md
   - PROJECT_CONTEXT.md
 ---
 
-# Bangladesh RMG HRMS
+# HR Module — Project 3: Fleet and HR Letters (Acme Logistics)
 
-A Human Resource Management System (HRMS) tailored for Bangladesh's Ready-Made Garments (RMG) sector, built using the **AWS AI-Driven Development Life Cycle (AI-DLC)**.
+Backend REST API (including a versioned mobile API for drivers) and Angular web interface for **Acme Logistics** (80 trucks, 110 drivers, 3 client companies, 1 depot), built with **C# / .NET** and **Angular** following the **AI-DLC** + **BMAD** workflow.
 
 ## Current Project Phase
 
-- **Phase:** Phase A — Inception (Iteration 1: Project Framing)
-- **Current Gate:** **G0 — Project Framing** (Pending Product Owner review and approval)
-- **Implementation Status:** Not started. No production code will be written until Inception requirements are baselined and Gate G7 (Architecture/Technology) is approved.
+- **Phase:** Phase A — Inception (Project Framing & Domain Alignment)
+- **Current Gate:** **G0 — Project Framing** (Pending review)
+- **Implementation Status:** Not started. Plan, requirements, architecture, and ERD in `aidlc-docs/` will be completed before code.
 
-## Methodology
+## Scope Summary
 
-This repository follows the human-led, AI-executed **AI-DLC** operating model defined in [RMG_HRMS_AWS_AIDLC_Agent_Instructions.md](RMG_HRMS_AWS_AIDLC_Agent_Instructions.md):
-
-1. **Inception:** Domain discovery, legal/compliance research, requirement analysis, BRD, PRD, SRS, Epics/Stories/ACs, conceptual data & process models, and traceability.
-2. **Construction:** Technology/architecture approval (G7), small dependency-aware Units of Work, design, implementation, and verification.
-3. **Operations:** Release readiness (G9), deployment, monitoring, runbooks, and continuous feedback.
+- **In Scope (Project 3):**
+  - Expiry enforcement (licence, registration, insurance) blocking assignment and trip start in Dhaka time (`Asia/Dhaka`).
+  - Versioned, idempotent mobile REST API for driver trips (safe against network retries).
+  - Strict multi-tenant isolation across client companies.
+  - Data-driven HR warning/notification letter rules with cool-down, English/Bangla support, mail failure retries, dry-run mode, and safe text-only templates.
+  - Swagger/OpenAPI documentation with phone-friendly error responses and examples.
+  - Angular frontend where other HR navigation menu items are visible but non-clickable, and only **Fleet & HR Letters** is functional.
+- **Out of Scope:** Mobile app, GPS tracking, fuel, maintenance, bulk downloads.
 
 ## Repository Structure
 
 ```text
 RMGHRModule/
 ├── README.md
-├── AGENTS.md                                  # Persistent AI agent operating rules
-├── PROJECT_CONTEXT.md                         # Project context, constraints, and knowns/unknowns
-├── RMG_HRMS_AWS_AIDLC_Agent_Instructions.md   # Master AI-DLC playbook
-├── aidlc/
-│   ├── workflow/                              # Lifecycle plan & approval gates
-│   ├── inception/                             # Discovery, legal, requirements, BRD/PRD/SRS, backlog
-│   ├── construction/                          # Post-G7 design, units of work, code, test evidence
-│   └── operations/                            # Release plans, runbooks, monitoring
-└── templates/                                 # Standard markdown templates for artifacts
+├── AGENTS.md                        # Persistent AI agent & assessment rules
+├── PROJECT_CONTEXT.md               # Project 3 scope, stack, and constraints
+├── aidlc-docs/
+│   ├── workflow/                    # Lifecycle plan & approval gates
+│   └── inception/
+│       ├── application-design/      # Architecture diagram & database ERD
+│       └── ...                      # Requirements, BRD/PRD/SRS, stories, Q&A
+└── templates/                       # Standard markdown templates for artifacts
 ```
 
-> **Note:** Per AI-DLC rules, downstream documents (BRD, PRD, SRS, Epics, etc.) are created incrementally as discovery and validation progress—never as speculative placeholders.
+## Setup, Run, and Test
+
+> **Note:** Application projects (C# / .NET API and Angular frontend) will be scaffolded after Inception & Architecture approval (Gate G7). Exact setup, run, and lint/test commands will be documented here once those projects are initialized.
