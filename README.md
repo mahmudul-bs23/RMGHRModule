@@ -63,6 +63,51 @@ In `Development`, the API seeds 3 client companies (`ALPHA`, `BETA`, `GAMMA`) an
 | `driver1.alpha@acmelogistics.local` | `Driver` | Acme Client Alpha Ltd. | Mobile API (`/api/v1/mobile/*`), language `bn` |
 | `fleet.beta@acmelogistics.local` | `FleetManager` | Acme Client Beta Ltd. | Multi-tenant isolation test account |
 | `hr.beta@acmelogistics.local` | `HrOfficer` | Acme Client Beta Ltd. | Multi-tenant isolation test account |
+| `fleet.gamma@acmelogistics.local` | `FleetManager` | Acme Client Gamma Ltd. | Trucks, drivers, assignments, trips |
+| `hr.gamma@acmelogistics.local` | `HrOfficer` | Acme Client Gamma Ltd. | Templates, rules, dry run, dispatch, outbox |
+
+## What This Module Does
+
+1. **Dhaka-Time Compliance Blocking (`Asia/Dhaka`):**
+   - Evaluates driver licence, truck registration, and truck insurance expiry dates in `Asia/Dhaka` (UTC+06:00).
+   - Documents expiring **today** remain valid through `23:59:59 Asia/Dhaka` and are blocked once `ExpiryDate < todayDhaka`.
+   - Blocks both **assignment creation** (`POST /api/fleet/assignments`) and **trip start** (`POST /api/v1/mobile/trips`) with HTTP `422` and a clear list of expired fields.
+2. **Versioned, Idempotent Mobile API (`/api/v1/mobile/*`):**
+   - `GET /api/v1/mobile/assignment` returns the driver's active assignment, truck, and compliance status in one call per screen.
+   - `POST /api/v1/mobile/trips` requires an `Idempotency-Key` header; network retries with the same key return the original trip without creating a duplicate.
+3. **Multi-Tenant Client Company Isolation:**
+   - Every record belongs to one client company (`ALPHA`, `BETA`, or `GAMMA`).
+   - `ClientCompanyId` is read strictly from the JWT `client_company_id` claim and enforced globally via EF Core query filters; cross-company lookups return `404`.
+4. **Data-Driven Bilingual HR Letter Rules & Outbox:**
+   - HR officers manage English (`en`) and Bangla (`bn`) text-only templates using allowlisted `{{placeholder}}` tokens (no code execution).
+   - Rules use structured fields (`TriggerType`, `DocumentType`, `DaysThreshold`, `Priority`, `CooldownDays`), with highest `Priority` winning deterministically and a default 7-day cool-down keyed by `(ClientCompanyId, DriverId, RuleId, DocumentType)`.
+   - **Dry Run** (`POST /api/hr/rules/{id}/dry-run`) previews matched drivers, rendered subjects/bodies, and cool-down status without saving or sending email.
+   - **Live Dispatch** queues letters into `LetterOutbox`, where a `.NET BackgroundService` delivers via SMTP (or local dev sink) and retries failures up to 3 times with exponential backoff.
+5. **Scoped Angular Web UI:**
+   - Displays `Employees`, `Attendance`, and `Payroll` as visible but disabled sidebar items, with `Fleet & HR Letters` active.
+
+## How to Perform Common Tasks
+
+### 1. Sign In (Angular UI or Swagger)
+- **Angular UI (`http://localhost:4200`):** Enter any demo email (e.g., `fleet.alpha@acmelogistics.local` or `hr.alpha@acmelogistics.local`) and password `ChangeMe123!`, then click **Sign in**.
+- **Swagger UI (`https://localhost:7167/swagger/index.html` or `http://localhost:5255/swagger/index.html`):** Execute `POST /api/auth/login`, copy `accessToken`, click **Authorize**, and enter `Bearer <accessToken>`.
+
+### 2. Assign a Truck & Verify Expiry Blocking
+1. Sign in as `fleet.alpha@acmelogistics.local`.
+2. In **Create Assignment**, select a compliant truck and driver and click **Assign** (succeeds with `201`).
+3. Select a truck with expired insurance (e.g., `DHAKA-METRO-TA-11-1002`) or a driver with an expired licence and click **Assign** — the API blocks it (`422`) and displays the expired document details.
+
+### 3. Start & Complete a Driver Trip (Mobile API)
+1. Sign in via `POST /api/auth/login` as `driver1.alpha@acmelogistics.local`.
+2. Call `GET /api/v1/mobile/assignment` to fetch the active assignment and compliance status.
+3. Call `POST /api/v1/mobile/trips` with header `Idempotency-Key: trip-001` and body `{ "destination": "Chittagong Port" }` (returns `201`).
+4. Retry the exact same request with `Idempotency-Key: trip-001` — it returns `200` with the original trip and creates no duplicate.
+
+### 4. Create, Dry-Run, and Dispatch an HR Letter Rule
+1. Sign in as `hr.alpha@acmelogistics.local`.
+2. Under **Create HR Letter Rule**, enter a rule name, trigger (`ExpiringSoon` or `Expired`), document type, priority, and cool-down days, then click **Save Rule**.
+3. Click **Dry Run** on any rule to preview matched drivers in English/Bangla (`en`/`bn`) without sending emails.
+4. Click **Dispatch** to queue letters into **Letter Outbox**, then check the outbox table for delivery status.
 
 ## Test
 
@@ -82,5 +127,3 @@ npm test -- --watch=false --code-coverage
 cd ../e2e
 npx playwright test
 ```
-
-> **Current Phase:** Inception (`G5` / `G7` under review). Application folders (`api/`, `web/`, `e2e/`) will be scaffolded once Gate G7 is approved.
