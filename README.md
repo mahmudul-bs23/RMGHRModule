@@ -21,7 +21,7 @@ Prerequisites: **.NET 10 SDK (LTS)**, **Node.js (LTS) + npm**, **Angular CLI**, 
 ```bash
 cd api
 dotnet restore
-dotnet ef database update
+dotnet ef database update --project src/FleetHr.Api/FleetHr.Api.csproj
 ```
 
 3. Install Angular and E2E dependencies:
@@ -35,12 +35,15 @@ npm install
 
 ## Run
 
-Start the C# / .NET backend API (with Swagger UI at `/swagger`):
+Start the C# / .NET backend API:
 
 ```bash
 cd api
-dotnet run
+dotnet run --project src/FleetHr.Api/FleetHr.Api.csproj
 ```
+
+- **Swagger Docs (Local):** [Swagger UI](https://localhost:7167/swagger/index.html) when running with `--launch-profile https` (or `http://localhost:5255/swagger/index.html` with the default `http` profile; OpenAPI JSON at `/swagger/v1/swagger.json`). Angular (`http://localhost:4200`) connects to `http://localhost:5255` automatically.
+- **Swagger Docs (Prod):** `<your-production-url>/swagger/index.html` (enabled in all environments by default so API consumers can inspect endpoints; can be gated behind `ASPNETCORE_ENVIRONMENT=Development` or a `Swagger:Enabled` config flag if needed).
 
 Start the Angular web frontend in a second terminal:
 
@@ -48,6 +51,18 @@ Start the Angular web frontend in a second terminal:
 cd web
 npm start
 ```
+
+### Demo Accounts (Synthetic Seed Data — Development)
+
+In `Development`, the API seeds 3 client companies (`ALPHA`, `BETA`, `GAMMA`) and synthetic accounts with default password `ChangeMe123!` (configurable via `Seed__DemoPassword` in `api/.env.example`):
+
+| Email | Role | Client Company | Notes |
+|---|---|---|---|
+| `fleet.alpha@acmelogistics.local` | `FleetManager` | Acme Client Alpha Ltd. | Trucks, drivers, assignments, trips |
+| `hr.alpha@acmelogistics.local` | `HrOfficer` | Acme Client Alpha Ltd. | Templates, rules, dry run, dispatch, outbox |
+| `driver1.alpha@acmelogistics.local` | `Driver` | Acme Client Alpha Ltd. | Mobile API (`/api/v1/mobile/*`), language `bn` |
+| `fleet.beta@acmelogistics.local` | `FleetManager` | Acme Client Beta Ltd. | Multi-tenant isolation test account |
+| `hr.beta@acmelogistics.local` | `HrOfficer` | Acme Client Beta Ltd. | Multi-tenant isolation test account |
 
 ## Test
 

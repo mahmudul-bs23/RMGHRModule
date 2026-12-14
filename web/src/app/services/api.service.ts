@@ -98,7 +98,7 @@ export interface OutboxDto {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:5150';
+  private readonly baseUrl = 'http://localhost:5255';
 
   private authHeaders(): HttpHeaders {
     const token = sessionStorage.getItem('fleethr_token') ?? '';

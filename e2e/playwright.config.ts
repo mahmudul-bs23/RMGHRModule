@@ -9,8 +9,8 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'dotnet run --project ../api/src/FleetHr.Api/FleetHr.Api.csproj --urls http://localhost:5150',
-      url: 'http://localhost:5150/swagger/v1/swagger.json',
+      command: 'dotnet run --project ../api/src/FleetHr.Api/FleetHr.Api.csproj --urls http://localhost:5255',
+      url: 'http://localhost:5255/swagger/v1/swagger.json',
       reuseExistingServer: true,
       timeout: 60_000,
     },

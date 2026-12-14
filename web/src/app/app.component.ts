@@ -80,7 +80,11 @@ export class AppComponent {
         this.loadRoleData();
       },
       error: (err) => {
-        this.errorMessage.set(err?.error?.message ?? 'Sign-in failed.');
+        if (err?.status === 0) {
+          this.errorMessage.set('Cannot reach API server at http://localhost:5255. Ensure the .NET API is running.');
+        } else {
+          this.errorMessage.set(err?.error?.message ?? 'Sign-in failed.');
+        }
       },
     });
   }
